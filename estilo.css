@@ -1,0 +1,120 @@
+/*
+  Site da Marukesu Studios (marukesu.com.br), hospedado no GitHub Pages.
+  VOICE:  português simples, caloroso e direto, sem termos técnicos.
+  IDEA:   a mesma "folha de agenda retrô" do app Pauta (creme, tinta, mostarda).
+  PICTURE: ícone da agenda com check; cartões com borda escura e sombra deslocada.
+  COLOUR: creme #FBF4E6 de fundo, tinta #2B1E3F no texto e bordas, mostarda #F0B648
+          no botão principal, terracota #E07A52 só em detalhes.
+  TYPE:   Fraunces nos títulos, DM Sans no texto (as mesmas do app; licença OFL, uso comercial ok).
+  LAYOUT: uma coluna estreita (até 720px), legível no celular; nada rola para o lado.
+*/
+:root {
+  --fundo: #FBF4E6;
+  --cartao: #FFFDF8;
+  --tinta: #2B1E3F;
+  --tinta-suave: #5A4E6B;
+  --linha: #EDE2CC;
+  --mostarda: #F0B648;
+  --terracota: #E07A52;
+  --sombra: #2B1E3F;
+  --link: #A2482A; /* terracota escurecida: contraste AA sobre o creme */
+}
+/* Modo escuro confortável: cinza quase neutro, texto off-white, cores menos saturadas. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #131418;
+    --cartao: #1C1D22;
+    --tinta: #E6E5EA;
+    --tinta-suave: #A9A7B3;
+    --linha: #2C2D33;
+    --mostarda: #E0AA45;
+    --sombra: #000000;
+    --link: #F0A487;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font: 17px/1.65 'DM Sans', system-ui, sans-serif;
+}
+.pagina { max-width: 720px; margin: 0 auto; padding: 24px 20px 48px; }
+
+/* Topo */
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0 24px; }
+.marca { display: flex; align-items: center; gap: 10px; color: var(--tinta); text-decoration: none; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 20px; }
+.marca img { width: 36px; height: 36px; border-radius: 9px; }
+.marca-barra { display: inline-block; width: 28px; height: 3px; background: var(--terracota); vertical-align: middle; margin-right: 8px; }
+
+h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: 34px; }
+h2 { font-size: 24px; margin-top: 36px; }
+h3 { font-size: 19px; margin-top: 24px; }
+p, ul { margin: 0 0 14px; }
+ul { padding-left: 22px; }
+li { margin-bottom: 6px; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible, .botao:focus-visible { outline: 3px solid var(--terracota); outline-offset: 3px; border-radius: 6px; }
+.suave { color: var(--tinta-suave); }
+.pequeno { font-size: 15px; }
+
+/* Cartão retrô: borda escura + sombra deslocada, igual ao app */
+.cartao {
+  background: var(--cartao);
+  border: 1.5px solid var(--tinta);
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--sombra);
+  padding: 22px;
+  margin: 20px 0;
+}
+.cartao h2, .cartao h3 { margin-top: 0; }
+
+/* Botões: um principal (mostarda), o resto calmo */
+.botoes { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 8px; }
+.botao {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 22px;
+  border: 1.5px solid var(--tinta); border-radius: 12px;
+  font: 600 17px 'DM Sans', system-ui, sans-serif; text-decoration: none;
+  color: var(--tinta); background: var(--cartao);
+  box-shadow: 3px 3px 0 var(--sombra);
+  transition: transform .08s, box-shadow .08s;
+}
+.botao:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--sombra); }
+.botao:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--sombra); }
+.botao.principal { background: var(--mostarda); color: #2B1E3F; }
+
+/* Abertura da página do Pauta */
+.hero { display: flex; gap: 20px; align-items: center; margin: 8px 0 12px; }
+.hero img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 4px 4px 0 var(--terracota); flex-shrink: 0; }
+.hero p { font-size: 19px; margin: 0; }
+
+.lista-recursos { list-style: none; padding: 0; display: grid; gap: 12px; }
+.lista-recursos li { background: var(--cartao); border: 1.5px solid var(--linha); border-radius: 14px; padding: 14px 16px; margin: 0; }
+.lista-recursos strong { display: block; }
+
+/* Resumo da política em destaque */
+.resumo { background: var(--cartao); border-left: 6px solid var(--mostarda); border-radius: 0; padding: 16px 20px; margin: 20px 0; }
+
+.passos { padding-left: 0; list-style: none; counter-reset: passo; }
+.passos li { counter-increment: passo; position: relative; padding-left: 44px; margin-bottom: 14px; }
+.passos li::before {
+  content: counter(passo); position: absolute; left: 0; top: 0;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--mostarda); color: #2B1E3F; border: 1.5px solid var(--tinta);
+  font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center;
+}
+
+.rodape { border-top: 1.5px solid var(--linha); margin-top: 48px; padding-top: 20px; font-size: 15px; color: var(--tinta-suave); }
+.rodape a { color: var(--tinta-suave); }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 8px; }
+
+@media (max-width: 480px) {
+  h1 { font-size: 29px; }
+  .hero { flex-direction: column; align-items: flex-start; }
+  .botao { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .botao { transition: none; } }
